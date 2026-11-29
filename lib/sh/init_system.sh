@@ -151,7 +151,7 @@ krun::init::system::install_packages_rhel() {
         htop iotop sysstat tuned irqbalance numactl chrony \
         bind-utils telnet traceroute jq ncdu screen tmux \
         strace tcpdump nmap-ncat tar gzip bzip2 xz \
-        psmisc procps-ng util-linux
+        psmisc procps-ng util-linux cloud-utils-growpart
     local optional=(ripgrep iftop nethogs mtr iperf3 glances parallel nmon dstat atop)
     local pkg
     for pkg in "${optional[@]}"; do
@@ -171,7 +171,7 @@ krun::init::system::install_packages_debian() {
         htop iotop sysstat irqbalance numactl locales \
         dnsutils telnet traceroute jq ncdu screen tmux \
         strace tcpdump netcat-openbsd tar gzip bzip2 xz-utils \
-        psmisc procps util-linux
+        psmisc procps util-linux cloud-guest-utils
     if [[ "${DISTRO_ID}" == "ubuntu" ]]; then
         apt-get install -y mtr-tiny linux-tools-common linux-tools-generic cpufrequtils >/dev/null 2>&1 || true
     else
