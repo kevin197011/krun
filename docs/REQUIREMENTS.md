@@ -67,6 +67,7 @@ flowchart TB
 
 | 日期 | 说明 |
 | --- | --- |
+| 2026-11-30 | 新增 `lib/sh/fix_openresty_nginx2root.sh`：OpenResty ≥1.31.9.1（nginx 1.31.9）+ restart + 禁 SCTP |
 | 2026-11-19 | 新增 `lib/sh/fix_nginx2root.sh`：NGINX2Root 修复（nginx.org 升到 1.30.7/1.31.9 + restart + 禁 SCTP；Rocky/Ubuntu） |
 | 2026-11-19 | 新增 `lib/sh/config_devops_user.sh`：创建 devops + NOPASSWD sudo + SSH 公钥（Rocky/Ubuntu） |
 | 2026-11-11 | 提交空 `go.sum`（无第三方依赖）；CI 恢复 setup-go cache |
@@ -79,6 +80,13 @@ flowchart TB
 | 2026-11-11 | go:embed；Go CLI + GoReleaser；config_remote TermService |
 
 ## 开发进度记录
+
+### 2026-11-30（fix_openresty_nginx2root.sh）
+
+- **做了什么**：新增 `lib/sh/fix_openresty_nginx2root.sh` — OpenResty 官方源强制升到 ≥**1.31.9.1**（内嵌 nginx 1.31.9，修 NGINX2Root）、`openresty -t` 后 `systemctl restart openresty`、默认禁 SCTP；`MITIGATE_ONLY=1` 仅关 HTTP/2
+- **决策**：与 `fix_nginx2root.sh` 并列（OpenResty 独立包/路径）；固定 openresty.org（Rocky→rocky/openresty2.repo，Ubuntu→apt）；无 channel 参数；mac 不支持
+- **验证**：`bash -n`；`rake docs:commands`；`go test ./...`；`rake build`；`krun list` 含脚本
+- **遗留**：未在真实 OpenResty 主机端到端
 
 ### 2026-11-19（fix_nginx2root.sh）
 
